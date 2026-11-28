@@ -1,6 +1,110 @@
 ![banner](banner.svg)
+ 
+# VSCODE Icons Showcase
+ 
+![Node.js](https://img.shields.io/badge/Node.js-20-339933?logo=nodedotjs&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-automatizado-2088FF?logo=githubactions&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-script-F7DF1E?logo=javascript&logoColor=black)
+![Licença dos ícones](https://img.shields.io/badge/ícones-MIT-blue)
+ 
+Uma vitrine **decorativa** de pastas e arquivos para exibir os ícones do VS Code, com um README que **se atualiza sozinho**: o banner e a árvore de arquivos são gerados automaticamente a cada `push`.
+ 
 
-## Estrutura
+## Sobre o projeto:
+Tudo começou como uma brincadeira de personalização: usando uma extensão de ícones no VS Code, cada pasta e cada arquivo ganha um logotipo conforme o nome e a extensão. Criei uma pasta com dezenas de arquivos e pastas **vazios**, só para ver essa variedade de ícones no Explorer.
+ 
+Depois veio a ideia de mostrar isso para outras pessoas. Como o GitHub não tem a extensão de ícones, o repositório passou a gerar um banner próprio, que mostra os mesmos ícones.
+ 
+Os arquivos de `files/` e as pastas de `folders/` **não têm conteúdo útil**. O que importa é o nome e a extensão de cada um.
+ 
+
+## Objetivos:
+- Decorar o Explorer do VS Code e testar quais nomes e extensões ganham ícone.
+- Mostrar essa coleção de ícones no GitHub, para qualquer pessoa ver.
+- Praticar automação com **GitHub Actions**: um README que se mantém atualizado sem intervenção manual.
+- Praticar **Node.js** lendo o sistema de arquivos e gerando um **SVG** por código.
+
+
+## Como funciona: 
+```
+push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza banner.svg e README.md  →  commit automático
+```
+ 
+1. Ao fazer `push` na branch `main`, o workflow `.github/workflows/atualizar.yml` é disparado.
+2. Ele instala o pacote npm `material-icon-theme`, que traz os mesmos SVGs e a mesma tabela de "nome ou extensão → ícone" da extensão do VS Code.
+3. O script `.github/scripts/gerar.js` percorre o repositório de forma recursiva e, para cada arquivo ou pasta, descobre o ícone seguindo a regra do tema: primeiro o **nome exato** (`Dockerfile`, `package.json`), depois a **extensão** (da mais longa para a mais curta) e, por último, o ícone padrão.
+4. Com a contagem dos ícones usados, ele monta o `banner.svg`, com os ícones embutidos em base64 e separados em duas seções, **Arquivos** e **Pastas**. Embutir é necessário porque o GitHub bloqueia imagens externas dentro de SVGs.
+5. Em seguida, ele reescreve a árvore de arquivos deste README, entre os marcadores `TREE:START` e `TREE:END`.
+6. Por fim, o workflow faz um commit com o resultado, e só se algo tiver mudado.
+### Detalhes que deram trabalho
+ 
+- **O Git não versiona pastas vazias.** Por isso as pastas sem arquivos têm um `.gitkeep`, que o script ignora na árvore e na contagem.
+- **O robô commita no repositório.** Antes de mexer localmente, é preciso rodar `git pull`, senão o próximo `push` é recusado.
+- **Um erro de formatação no `.yml`** (faltando `on:` e `jobs:`) fez o workflow nunca ser disparado.
+## Tecnologias utilizadas
+ 
+| Tecnologia | Uso no projeto |
+|---|---|
+| **Node.js** | Executa o script que lê as pastas e gera o banner |
+| **JavaScript** | Lógica do `gerar.js` (módulos `fs` e `path`, recursão, `import()` dinâmico) |
+| **GitHub Actions** | Roda o script a cada `push` e faz o commit automático |
+| **SVG** | Formato do banner, com os ícones embutidos em base64 |
+| **Markdown** | README, com trecho substituído automaticamente entre marcadores |
+| **Git / GitHub** | Versionamento e hospedagem |
+| **[Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme)** | Fonte dos ícones e do mapeamento de nomes e extensões |
+ 
+
+## Estrutura:
+ 
+<!-- TREE:START -->
+<!-- TREE:END -->
+ 
+> A árvore acima e o banner são gerados automaticamente. Editar esses trechos à mão não adianta, porque são sobrescritos no próximo `push`.
+ 
+## Rodando localmente
+ 
+É preciso ter o [Node.js](https://nodejs.org) instalado. Dentro da pasta do repositório:
+ 
+```bash
+npm install material-icon-theme --no-save --no-package-lock
+node .github/scripts/gerar.js
+```
+ 
+O `banner.svg` e a árvore deste README são atualizados na hora, e você pode conferir o resultado antes de subir.
+ 
+
+## Créditos:
+ 
+- Ícones: [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), de Philipp Kief e colaboradores, licença MIT.
+
+
+## Autor:
+ 
+Feito por **João Peres** · [@Peressjj](https://github.com/Peressjj)
+ 
+Desenvolvido com a ajuda do [Claude](https://claude.ai), da Anthropic, que auxiliou na escrita do script `gerar.js`, do workflow do GitHub Actions e deste README.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!-- TREE:START -->
 ```
