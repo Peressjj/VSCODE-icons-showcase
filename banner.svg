@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
+   <rect width="800" height="160" rx="12" fill="#1e1e2e"/>
+   <text x="400" y="75" font-family="Segoe UI, Arial" font-size="42" fill="#cdd6f4" text-anchor="middle">showcase</text>
+   <text x="400" y="120" font-family="Segoe UI, Arial" font-size="22" fill="#89b4fa" text-anchor="middle">100 arquivos · 3 pastas</text>
+</svg>
