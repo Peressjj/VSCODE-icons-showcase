@@ -1,0 +1,17 @@
+name: Atualizar README
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/gerar.js
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "chore: atualiza banner e árvore" && git push)
