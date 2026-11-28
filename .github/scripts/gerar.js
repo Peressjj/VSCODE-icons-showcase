@@ -7,7 +7,9 @@ const IGNORAR = new Set([
    ".github",
    "banner.svg",
    "README.md",
+   ".gitkeep",
 ])
+
 let arquivos = 0
 let pastas = 0
 
