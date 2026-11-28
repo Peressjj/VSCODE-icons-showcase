@@ -57,56 +57,6 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 ## Estrutura:
  
 <!-- TREE:START -->
-<!-- TREE:END -->
- 
-> A árvore acima e o banner são gerados automaticamente. Editar esses trechos à mão não adianta, porque são sobrescritos no próximo `push`.
- 
-## Rodando localmente
- 
-É preciso ter o [Node.js](https://nodejs.org) instalado. Dentro da pasta do repositório:
- 
-```bash
-npm install material-icon-theme --no-save --no-package-lock
-node .github/scripts/gerar.js
-```
- 
-O `banner.svg` e a árvore deste README são atualizados na hora, e você pode conferir o resultado antes de subir.
- 
-
-## Créditos:
- 
-- Ícones: [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), de Philipp Kief e colaboradores, licença MIT.
-
-
-## Autor:
- 
-Feito por **João Peres** · [@Peressjj](https://github.com/Peressjj)
- 
-Desenvolvido com a ajuda do [Claude](https://claude.ai), da Anthropic, que auxiliou na escrita do script `gerar.js`, do workflow do GitHub Actions e deste README.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- TREE:START -->
 ```
 ├── files/
 │   ├── dados e mídia/
