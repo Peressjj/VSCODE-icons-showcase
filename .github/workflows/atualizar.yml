@@ -1,14 +1,9 @@
-name: Atualizar README
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: write
-jobs:
-  atualizar:
-    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install material-icon-theme --no-save --no-package-lock
       - run: node .github/scripts/gerar.js
       - run: |
           git config user.name "github-actions"
