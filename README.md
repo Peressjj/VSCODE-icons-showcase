@@ -254,6 +254,7 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 │   ├── mod/
 │   ├── model/
 │   ├── moon/
+│   ├── netlify/
 │   ├── nginx/
 │   ├── node/
 │   ├── out/
