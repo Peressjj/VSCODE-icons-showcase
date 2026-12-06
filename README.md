@@ -278,6 +278,7 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 │   ├── seeds/
 │   ├── server/
 │   ├── services/
+│   ├── shader/
 │   ├── shared/
 │   ├── snippet/
 │   ├── sound/
