@@ -87,6 +87,21 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 │   │   ├── texto.txt
 │   │   └── video.mp4
 │   └── diversos/
+│       ├── .gradle/
+│       │   ├── 9.8.1/
+│       │   │   ├── checksums/
+│       │   │   │   └── checksums.lock
+│       │   │   ├── fileChanges/
+│       │   │   │   └── last-build.bin
+│       │   │   ├── fileHashes/
+│       │   │   │   ├── fileHashes.bin
+│       │   │   │   └── fileHashes.lock
+│       │   │   └── gc.properties
+│       │   ├── buildOutputCleanup/
+│       │   │   ├── buildOutputCleanup.lock
+│       │   │   └── cache.properties
+│       │   └── vcs-1/
+│       │       └── gc.properties
 │       ├── .b
 │       ├── .babelrc
 │       ├── .dll
@@ -310,6 +325,7 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 │   ├── web/
 │   ├── widget/
 │   └── wiki/
-└── .gitignore
+├── .gitignore
+└── diagram.png
 ```
 <!-- TREE:END -->
