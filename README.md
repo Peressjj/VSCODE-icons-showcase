@@ -1,5 +1,9 @@
 ![banner](banner.svg)
  
+<p align="center">
+  <img src="./diagram.png" alt="Diagrama do Showcase" width="100%">
+</p>
+
 # VSCODE Icons Showcase
  
 ![Node.js](https://img.shields.io/badge/Node.js-20-339933?logo=nodedotjs&logoColor=white)
