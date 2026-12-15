@@ -305,6 +305,7 @@ push na main  →  GitHub Actions  →  gerar.js lê as pastas  →  atualiza ba
 │   ├── utils/
 │   ├── validator/
 │   ├── vendor/
+│   ├── vercel/
 │   ├── video/
 │   ├── web/
 │   ├── widget/
